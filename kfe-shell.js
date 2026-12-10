@@ -8,7 +8,7 @@
   // Matches the live kronosfusionenergy.com header: 6 items + Kronos Model + Log in.
   // Blueprint lives under Technology; Computing/HPC/Science under Proof (keeps the bar clean).
   var NAV=[
-    {label:'Technology',items:[['/how-it-works','How it works'],['/hyperion','Breeder — Hyperion'],['/aegis','Burner — Aegis'],['/metrovolt','Burner — MetroVolt'],['/ai','AI-Native Architecture'],['/magnets','Magnets'],['/fuel-cycle','Fuel cycle'],['/safety','Safety'],['/roadmap','Roadmap'],['/blueprints','Engineering Blueprint'],['/BOM','Bill of materials'],['/derisking','De-risking &amp; physics']]},
+    {label:'Technology',items:[['/how-it-works','How it works'],['/hyperion','Breeder — Hyperion'],['/aegis','Burner — Aegis'],['/metrovolt','Burner — MetroVolt'],['/ai','AI-Native Architecture'],['/magnets','Magnets'],['/fuel-cycle','Fuel cycle'],['/safety','Safety'],['/roadmap','Roadmap'],['/derisking','De-risking &amp; physics']]},
     {label:'Solutions',items:[['/metrovolt','AI & Data Centers'],['/defense','Defense & Government'],['/metrovolt','Grid & Baseload'],['/defense','Neutron Detection'],['/ai','Quantum']]},
     {link:['/learn/','Learn']},
     {link:['/technical/','Technical Library']},
@@ -49,7 +49,7 @@
       '<p class="kfe-footer-tag">A fusion energy company. Isotopes first, electricity next — building toward first construction in 2027.</p></div>'+
       '<div class="kfe-cols">'+
         col('Technology',[['/hyperion','Breeder — Hyperion'],['/aegis','Burner — Aegis'],['/metrovolt','Burner — MetroVolt'],['/how-it-works','How it works'],['/roadmap','Roadmap']])+
-        col('Blueprint & Computing',[['/blueprints','Blueprint overview'],['/BOM','Bill of materials'],['/derisking','De-risking & physics'],['/blueprints/','Engineering portal 🔒'],['/computing','Computing & de-risking'],['/science','Science & evidence']])+
+        col('Computing & Evidence',[['/derisking','De-risking & physics'],['/computing','Computing & de-risking'],['/science','Science & evidence']])+
         col('Proof',[['/by-the-numbers','By the numbers'],['/publications','Publications'],['/whitepapers','Whitepapers'],['/technical/','Technical Library'],['/mission','Open science']])+
         col('Company',[['/mission','About / Mission'],['/leadership','Leadership'],['/investors','Investors'],['/careers','Careers'],['/press','Press'],['/faq','FAQ'],['/contact','Contact']])+
       '</div></div>'+
@@ -142,7 +142,7 @@
     {rx:/\b99\.98\s?%/g,label:'Alpha confinement 99.98 %',cond:'ASCOT5 orbit-following at the frozen breeder point.',id:'validator'},
     {rx:/\b26\.49\s?T\b/g,label:'Peak mirror-throat field 26.49 T',cond:'REBCO high-field basis for the burner throats (17 T WHAM-demonstrated class).',id:'magnet register'}
   ];
-  var VN_DOI='https://doi.org/10.5281/zenodo.22645689';
+  var VN_DOI='https://doi.org/10.5281/zenodo.24546453';
   function verifyNumbers(){
     if(document.querySelector('.kfe-vn'))return;
     var roots=document.querySelectorAll('main, article, .wrap, .kr-authored, section'); if(!roots.length)roots=[document.body];
@@ -167,7 +167,7 @@
     if(!count)return;
     var pop=document.createElement('div'); pop.className='kfe-vnpop'; pop.hidden=true; pop.setAttribute('role','tooltip'); document.body.appendChild(pop);
     function show(span){var v=VN[+span.getAttribute('data-vn')];
-      pop.innerHTML='<b>Verify this number</b><strong>'+esc(v.label)+'</strong><p>'+esc(v.cond)+'</p><span class="kfe-vnlinks"><a href="/derisking">De-risking center</a><a href="'+VN_DOI+'" target="_blank" rel="noopener">Register 1.0 DOI ↗</a><a href="/open-science">The open record</a></span>';
+      pop.innerHTML='<b>Verify this number</b><strong>'+esc(v.label)+'</strong><p>'+esc(v.cond)+'</p><span class="kfe-vnlinks"><a href="/derisking">De-risking center</a><a href="'+VN_DOI+'" target="_blank" rel="noopener">De-risking register DOI ↗</a><a href="/open-science">The open record</a></span>';
       pop.hidden=false; var r=span.getBoundingClientRect(), w=pop.offsetWidth, x=Math.max(8,Math.min(window.innerWidth-w-8,r.left)), y=r.bottom+window.scrollY+8;
       pop.style.left=x+'px'; pop.style.top=y+'px';}
     function hide(){pop.hidden=true;}
